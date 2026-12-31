@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LabMotive — Physics Lab Equipment Scheduling &amp; Training Gate</title>
+  <script src="/assets/plotly.min.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:#0f172a; color:#f8fafc; padding:16px 28px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:20px; font-weight:700; }
+    header .sub { font-size:12px; color:#94a3b8; margin-top:2px; }
+    select, input { padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; }
+    .banner { background:#f0fdfa; border-bottom:1px solid #99f6e4; color:#115e59; padding:8px 28px; font-size:12.5px; }
+    main { max-width:1360px; margin:20px auto; padding:0 24px 36px; display:grid; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+    .kpi .label { font-size:11px; text-transform:uppercase; color:var(--muted); }
+    .kpi .val { font-size:22px; font-weight:700; margin-top:4px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .card h2 { margin:0 0 10px; font-size:15px; font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:6px 7px; border-bottom:1px solid var(--border); }
+    th { font-size:11px; text-transform:uppercase; color:var(--muted); }
+    button { background:var(--accent); color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; }
+    button.sec { background:#475569; padding:4px 8px; font-size:11px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px; }
+    .msg { background:#f1f5f9; border-radius:6px; padding:8px 10px; font-size:12.5px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>LabMotive — Physics Lab Bench Scheduling &amp; Training Gate</h1>
+      <div class="sub">Transaction-Safe UTC Bookings · UNKNOWN Training Gate · Waitlist Auto-Promotion · Maintenance Hold</div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center; font-size:13px;">
+      <span>Active Role:</span>
+      <select id="role-select">
+        <option value="researcher">Researcher</option>
+        <option value="lab_tech" selected>Lab Technician</option>
+      </select>
+    </div>
+  </header>
+  <div class="banner">SEEDED_MOCK_LAB_BENCH (5 Physics bench rigs, zero hazardous materials) · 0 live human interviews conducted.</div>
+  <main>
+    <section class="kpis" id="kpis"></section>
+    <section class="grid2">
+      <div class="card">
+        <h2>100-Booking Replay: Unguarded vs Transactional + Waitlist Scheduler</h2>
+        <div id="replay-chart" style="height:265px;"></div>
+      </div>
+      <div class="card">
+        <h2>Book Instrument Slot (Timezone &rarr; UTC + Training Gate)</h2>
+        <div class="form-grid">
+          <select id="b-eq">
+            <option value="OPT-01">OPT-01 Interferometer (Tier-1)</option>
+            <option value="OSC-02">OSC-02 Oscilloscope (None)</option>
+            <option value="VAC-03">VAC-03 Cryo Vacuum (Tier-2)</option>
+          </select>
+          <select id="b-cert">
+            <option value="Tier-2" selected>Tier-2 Verified</option>
+            <option value="Tier-1">Tier-1 Verified</option>
+            <option value="UNKNOWN">UNKNOWN Prereq</option>
+          </select>
+          <select id="b-tz">
+            <option value="America/New_York" selected>America/New_York</option>
+            <option value="America/Los_Angeles">America/Los_Angeles</option>
+            <option value="UTC">UTC</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <input id="b-alias" value="MockResearcher_99" />
+          <input id="b-start" value="2026-12-22T15:00:00" />
+          <button id="book-btn" type="button">Request UTC Booking</button>
+        </div>
+        <div class="msg" id="book-msg">Ready to validate prerequisites &amp; UTC slot...</div>
+      </div>
+    </section>
+    <section class="grid2">
+      <div class="card">
+        <h2>Reservation &amp; Technician Approval Queue (Canonical UTC)</h2>
+        <table id="book-table">
+          <thead><tr><th>ID</th><th>Equip</th><th>Alias</th><th>Cert</th><th>Start (UTC)</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Equipment Inventory, Training Tiers &amp; Maintenance Holds</h2>
+        <table id="eq-table">
+          <thead><tr><th>Rig ID</th><th>Instrument</th><th>Prereq</th><th>Room</th><th>Hold State</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

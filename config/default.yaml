@@ -1,0 +1,7 @@
+project:
+  name: labmotive-resource-management
+  db_path: artifacts/labmotive.db
+  report_dir: reports
+
+simulation:
+  replay_bookings_count: 100

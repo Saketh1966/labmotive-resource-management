@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-12-31T10:11:10+00:00",
+  "status": "VERIFIED_SEEDED_PRODUCT",
+  "dataset_mode": "SEEDED_MOCK_LAB_BENCH",
+  "human_interviews_conducted": 0,
+  "hazardous_protocols": 0,
+  "replay_simulation_100": {
+    "mode": "SEEDED_MOCK_LAB_REPLAY",
+    "booking_attempts": 100,
+    "unguarded_naive": {
+      "double_booked_collisions": 20,
+      "untrained_safety_violations": 13,
+      "waitlist_promotions": 0
+    },
+    "guarded_transactional": {
+      "confirmed_slots": 72,
+      "double_booked_collisions": 0,
+      "untrained_safety_violations": 0,
+      "blocked_untrained_attempts": 13,
+      "blocked_collisions_waitlisted": 15,
+      "waitlist_promotions": 2,
+      "rig_utilization_pct": 0.9
+    }
+  }
+}
