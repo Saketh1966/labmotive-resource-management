@@ -1,0 +1,26 @@
+{
+  "project": "labmotive-resource-management",
+  "project_number": 23,
+  "status": "VERIFIED_SEEDED_PRODUCT",
+  "repo_url": "https://github.com/Saketh1966/labmotive-resource-management",
+  "impl_sha": "4fadd4f12657c48dea104564b4dd29dd7c51b949",
+  "human_interviews_conducted": 0,
+  "hazardous_protocols": 0,
+  "metrics": {
+    "replay_attempts": 100,
+    "naive_collisions": 20,
+    "guarded_collisions": 0,
+    "naive_untrained_violations": 13,
+    "guarded_untrained_blocks": 13,
+    "waitlist_promotions": 2,
+    "rig_utilization_pct": 0.9,
+    "pytest_passed": 1,
+    "ruff_errors": 0,
+    "playwright_console_errors": 0
+  },
+  "cv_bullets": [
+    "Built transactional SQLite+FastAPI Physics bench scheduler preventing double-bookings in UTC; 0 interviews.",
+    "Cut 100-booking replay collisions (20->0) and untrained runs (13->0) via UNKNOWN prerequisite gate & waitlist.",
+    "Verified ZoneInfo UTC conversion, waitlist promotion on cancel, maintenance holds, 403 RBAC, and Playwright."
+  ]
+}
